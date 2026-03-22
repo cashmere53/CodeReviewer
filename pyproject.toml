@@ -1,0 +1,52 @@
+[project]
+name = "codereviewer"
+dynamic = ["version"]
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "jinja2>=3.1.6",
+    "logfire>=4.29.0",
+    "loguru>=0.7.3",
+    "pydantic>=2.12.5",
+    "pydantic-ai>=1.70.0",
+    "pydantic-settings>=2.13.1",
+]
+
+[build-system]
+requires = ["hatchling>=1.0.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/codereviewer/__init__.py"
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.38.3",
+    "ruff>=0.15.7",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 88
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+]
+ignore = []
+
+[tool.ruff.lint.isort]
+known-first-party = ["codereviewer"]
+
+[tool.basedpyright]
+pythonVersion = "3.13"
+pythonPlatform = "All"
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"
