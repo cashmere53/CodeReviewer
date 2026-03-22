@@ -25,6 +25,9 @@ dev = [
     "basedpyright>=1.38.3",
     "ruff>=0.15.7",
 ]
+exe = [
+    "pyinstaller>=6.19.0",
+]
 
 [tool.ruff]
 target-version = "py313"
